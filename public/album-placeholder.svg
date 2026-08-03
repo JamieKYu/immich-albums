@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Album cover unavailable">
+  <rect width="400" height="300" fill="#e7e5e4"/>
+  <circle cx="296" cy="86" r="26" fill="#d6d3d1"/>
+  <path d="M0 300 L118 148 L206 258 L262 196 L400 300 Z" fill="#c4c0bd"/>
+  <path d="M156 300 L262 196 L400 300 Z" fill="#a8a29e"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#d6d3d1"/>
+</svg>

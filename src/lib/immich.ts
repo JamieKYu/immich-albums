@@ -22,7 +22,12 @@ interface MetadataSearchResponse {
   };
 }
 
-async function getAlbumAssets(albumId: string, order?: string) {
+// Immich albums carry their own `order` (which defaults to "desc", newest first),
+// but the gallery always presents photos oldest → newest so an album reads as a
+// chronological story. The album's own setting is deliberately not forwarded.
+const ASSET_ORDER = "asc";
+
+async function getAlbumAssets(albumId: string) {
   const assets: unknown[] = [];
   let page: number | null = 1;
 
@@ -31,7 +36,7 @@ async function getAlbumAssets(albumId: string, order?: string) {
       "/search/metadata",
       {
         albumIds: [albumId],
-        ...(order ? { order } : {}),
+        order: ASSET_ORDER,
         page,
         size: 1000,
       }
@@ -48,6 +53,6 @@ async function getAlbumAssets(albumId: string, order?: string) {
 
 export async function getAlbum(id: string) {
   const { data: album } = await client.get(`/albums/${id}`);
-  const assets = await getAlbumAssets(id, album?.order);
+  const assets = await getAlbumAssets(id);
   return { ...album, assets };
 }
