@@ -8,3 +8,8 @@ export const createApiUrl = (path: string): string => {
   const apiPath = path.startsWith('/api') ? path : `/api${path}`;
   return `${BASE_PATH}${apiPath}`;
 };
+
+// Helper for static files in public/, which Next.js also serves under the base path
+export const createStaticUrl = (path: string): string => {
+  return `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
+};

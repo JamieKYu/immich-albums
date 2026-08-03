@@ -1,6 +1,9 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
-import { createApiUrl } from "@/lib/basePath";
+import { createApiUrl, createStaticUrl } from "@/lib/basePath";
+
+const PLACEHOLDER_THUMBNAIL = createStaticUrl('/album-placeholder.svg');
 
 interface Album {
   id: string;
@@ -10,6 +13,17 @@ interface Album {
 }
 
 export default function AlbumGrid({ albums }: { albums: Album[] }) {
+  // Albums whose cover thumbnail failed to load. Unlike PhotoGrid — which drops
+  // broken photos from the grid — an album still needs to be reachable, so it
+  // falls back to a placeholder cover instead of disappearing.
+  const [failedThumbnails, setFailedThumbnails] = useState<Set<string>>(new Set());
+
+  const handleThumbnailError = (albumId: string) => {
+    // Return the same Set when already recorded so React bails out of the
+    // re-render, in case the placeholder itself ever fails to load too.
+    setFailedThumbnails(prev => prev.has(albumId) ? prev : new Set([...prev, albumId]));
+  };
+
   const handleAlbumClick = () => {
     // Save scroll position when navigating to album
     sessionStorage.setItem('albumsScrollPosition', window.scrollY.toString());
@@ -37,7 +51,15 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-center">
-      {albums.map((album) => (
+      {albums.map((album) => {
+        // An empty album has no thumbnail asset at all — skip the request that
+        // would only 400 and go straight to the placeholder.
+        const usePlaceholder = !album.albumThumbnailAssetId || failedThumbnails.has(album.id);
+        const thumbnailSrc = usePlaceholder
+          ? PLACEHOLDER_THUMBNAIL
+          : createApiUrl(`/thumbnail/${album.albumThumbnailAssetId}`);
+
+        return (
         <Link key={album.id} href={`/albums/${album.id}`} onClick={handleAlbumClick}>
           <div
             className="cursor-pointer transform hover:scale-105 transition-all duration-300 hover:rotate-1"
@@ -51,10 +73,13 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
               {/* Photo */}
               <div className="bg-gray-100 p-1 rounded-sm">
                 <img
-                  src={createApiUrl(`/thumbnail/${album.albumThumbnailAssetId}`)}
+                  src={thumbnailSrc}
                   alt={album.albumName}
                   className="w-full object-cover rounded-sm"
-                  style={{ aspectRatio: 'auto' }}
+                  // The placeholder gets a fixed ratio so the polaroid frame keeps
+                  // its shape instead of collapsing to the SVG's natural size.
+                  style={{ aspectRatio: usePlaceholder ? '4 / 3' : 'auto' }}
+                  onError={() => handleThumbnailError(album.id)}
                 />
               </div>
 
@@ -75,7 +100,8 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
             </div>
           </div>
         </Link>
-      ))}
+        );
+      })}
     </div>
   );
 }
