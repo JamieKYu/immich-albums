@@ -46,7 +46,7 @@ export async function GET(
 
     return new NextResponse(buffer, {
       headers: {
-        "Content-Type": response.headers["content-type"] || "image/jpeg",
+        "Content-Type": String(response.headers["content-type"] || "image/jpeg"),
         "Cache-Control": "public, max-age=31536000, immutable", // 1 year, immutable
         "ETag": etag,
         "Content-Length": buffer.length.toString(),

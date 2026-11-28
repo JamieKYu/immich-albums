@@ -59,7 +59,7 @@ export async function GET(
 
     return new NextResponse(buffer, {
       headers: {
-        "Content-Type": response.headers["content-type"] || "image/jpeg",
+        "Content-Type": String(response.headers["content-type"] || "image/jpeg"),
         "Cache-Control": "public, max-age=2592000, immutable",
         "ETag": etag,
         "Expires": new Date(Date.now() + 2592000 * 1000).toUTCString(),
