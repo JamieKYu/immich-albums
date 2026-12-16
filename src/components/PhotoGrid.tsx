@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
@@ -16,7 +16,7 @@ export default function PhotoGrid({ photos, albumId }: { photos: Photo[]; albumI
   const searchParams = useSearchParams();
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
-  const [hasTriggeredDeepLink, setHasTriggeredDeepLink] = useState(false);
+  const hasTriggeredDeepLink = useRef(false);
 
   const isVideo = (type?: string) => {
     return type && type.toLowerCase().includes('video');
@@ -36,10 +36,10 @@ export default function PhotoGrid({ photos, albumId }: { photos: Photo[]; albumI
   // Handle deep linking - open carousel if assetId is in URL (only on initial load)
   useEffect(() => {
     const assetId = searchParams.get('assetId');
-    if (assetId && imagePhotos.length > 0 && !hasTriggeredDeepLink) {
+    if (assetId && imagePhotos.length > 0 && !hasTriggeredDeepLink.current) {
       const index = imagePhotos.findIndex(photo => photo.id === assetId);
       if (index !== -1) {
-        setHasTriggeredDeepLink(true);
+        hasTriggeredDeepLink.current = true;
         // Find and click the corresponding image element
         setTimeout(() => {
           const imgElement = document.querySelector(`img[data-photo-id="${assetId}"]`) as HTMLElement;
@@ -49,7 +49,7 @@ export default function PhotoGrid({ photos, albumId }: { photos: Photo[]; albumI
         }, 100);
       }
     }
-  }, [searchParams, imagePhotos, hasTriggeredDeepLink]);
+  }, [searchParams, imagePhotos]);
 
 
   if (imagePhotos.length === 0) {
