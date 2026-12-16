@@ -13,10 +13,14 @@ export default function YearNavigation({ years, onYearSelect, yearRefs }: YearNa
   const [isDragging, setIsDragging] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // Reset selection when the list of years changes (adjusting state during render
+  // rather than in an effect avoids an extra cascading render)
+  const [prevYears, setPrevYears] = useState(years);
+  if (years !== prevYears) {
+    setPrevYears(years);
     setSelectedYear(years[0] || "");
     setSliderValue(0);
-  }, [years]);
+  }
 
   // Scroll detection to update slider position
   useEffect(() => {
