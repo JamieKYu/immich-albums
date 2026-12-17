@@ -74,15 +74,15 @@ export default function Page() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-stone-200">
+      <main className="min-h-screen">
         <Header/>
         <div className="page-padding">
           <div className="max-w-7xl mx-auto">
             <div className="py-6">
-              <div className="animate-pulse">
-                <div className="h-12 bg-gray-300 rounded mb-4 w-3/4"></div>
-                <div className="h-4 bg-gray-300 rounded mb-2 w-1/2"></div>
-                <div className="h-4 bg-gray-300 rounded mb-4 w-1/3"></div>
+              <div>
+                <div className="skeleton-warm h-12 rounded mb-4 w-3/4"></div>
+                <div className="skeleton-warm h-4 rounded mb-2 w-1/2"></div>
+                <div className="skeleton-warm h-4 rounded mb-4 w-1/3"></div>
               </div>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function Page() {
         <div className="p-2">
           <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-1">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="mb-1 bg-gray-300 animate-pulse break-inside-avoid" style={{ aspectRatio: '3/4', minHeight: '200px' }}></div>
+              <div key={i} className="skeleton-warm mb-1 break-inside-avoid" style={{ aspectRatio: '3/4', minHeight: '200px' }}></div>
             ))}
           </div>
         </div>
@@ -100,13 +100,13 @@ export default function Page() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-stone-200">
+      <main className="min-h-screen">
         <Header/>
         <div className="page-padding">
           <div className="max-w-7xl mx-auto">
             <div className="py-6">
-              <h1 className="text-3xl font-bold text-red-600 mb-4">Error</h1>
-              <p className="text-gray-700">{error}</p>
+              <h1 className="text-heading text-3xl font-bold mb-4">Error</h1>
+              <p className="text-muted">{error}</p>
             </div>
           </div>
         </div>
@@ -116,12 +116,12 @@ export default function Page() {
 
   if (!album) {
     return (
-      <main className="min-h-screen bg-stone-200">
+      <main className="min-h-screen">
         <Header/>
         <div className="page-padding">
           <div className="max-w-7xl mx-auto">
             <div className="py-6">
-              <h1 className="text-3xl font-bold text-gray-600 mb-4">Album not found</h1>
+              <h1 className="text-heading text-3xl font-bold mb-4">Album not found</h1>
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function Page() {
   const endDate = formatDate(album.endDate);
 
   return (
-    <main className="min-h-screen bg-stone-200">
+    <main className="min-h-screen">
       <Header/>
       <div className="page-padding">
         <div className="max-w-7xl mx-auto">
@@ -145,7 +145,7 @@ export default function Page() {
               <button
                 onClick={handleDownload}
                 disabled={downloading}
-                className="flex items-center gap-2 shrink-0 rounded-md bg-stone-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-nav gap-2 shrink-0 text-sm disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {downloading ? (
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -164,10 +164,10 @@ export default function Page() {
             </div>
 
             {/* Album metadata */}
-            <div className="mb-8 text-gray-700 space-y-2">
+            <div className="mb-8 text-muted space-y-2">
               {/* Album description */}
               {album.description && (
-                <p className="text-lg text-gray-700 pt-2">{album.description}</p>
+                <p className="text-lg pt-2">{album.description}</p>
               )}
 
               {/* Date range */}

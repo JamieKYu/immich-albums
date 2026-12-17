@@ -97,7 +97,7 @@ export default function PhotoGrid({ photos, albumId }: { photos: Photo[]; albumI
                 {/* Loading skeleton - shows until image loads */}
                 {!isLoaded && (
                   <div
-                    className="w-full bg-gray-200 animate-pulse"
+                    className="skeleton-warm w-full"
                     style={{
                       aspectRatio: '3/4',
                       minHeight: '200px'
