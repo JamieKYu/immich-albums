@@ -68,10 +68,12 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
               filter: 'drop-shadow(4px 4px 8px rgba(0,0,0,0.3))'
             }}
           >
-            {/* Polaroid Frame */}
-            <div className="bg-white p-3 pb-16 rounded-sm shadow-xl border border-gray-200">
+            {/* Polaroid Frame: stays light paper in dark mode too, like the
+                theme's .photo-print (paper #fffdf9; light-mode card-border,
+                mosaic-bg and foreground for the border, mat and caption). */}
+            <div className="bg-[#fffdf9] p-3 pb-16 rounded-sm shadow-xl border border-[#e3dbd3]">
               {/* Photo */}
-              <div className="bg-gray-100 p-1 rounded-sm">
+              <div className="bg-[#ece5dc] p-1 rounded-sm">
                 <img
                   src={thumbnailSrc}
                   alt={album.albumName}
@@ -86,7 +88,7 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
               {/* Handwritten Caption */}
               <div className="pt-4 px-2">
                 <p
-                  className="text-center text-gray-700 leading-relaxed transform font-kalam italic"
+                  className="text-center text-[#27201b] leading-relaxed transform font-kalam italic"
                   style={{
                     fontSize: '20px',
                     fontWeight: '400',

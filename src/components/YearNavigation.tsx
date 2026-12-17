@@ -116,12 +116,12 @@ export default function YearNavigation({ years, onYearSelect, yearRefs }: YearNa
           <div className="relative flex-1 flex items-center">
             <div
               ref={sliderRef}
-              className="relative h-full w-1 bg-gray-300 rounded-sm cursor-pointer"
+              className="relative h-full w-1 bg-(--card-border) rounded-sm cursor-pointer"
               onMouseDown={handleMouseDown}
             >
               {/* Slider thumb */}
               <div
-                className="absolute w-4 h-4 bg-gray-700 border-2 border-white rounded-full shadow-lg transform -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+                className="absolute w-4 h-4 bg-(--accent-strong) border-2 border-(--card-bg) rounded-full shadow-lg transform -translate-x-1/2 -translate-y-1/2 cursor-pointer"
                 style={{
                   left: '50%',
                   top: `${thumbPosition}%`
@@ -141,12 +141,12 @@ export default function YearNavigation({ years, onYearSelect, yearRefs }: YearNa
                     style={{ top: `${position}%` }}
                   >
                     {/* Tick mark */}
-                    <div className="w-2 h-0.5 bg-gray-600" />
+                    <div className="w-2 h-0.5 bg-(--muted-text)" />
                     {/* Year label */}
                     <span className={`text-sm font-medium whitespace-nowrap ${
                       selectedYear === year
-                        ? 'text-black font-bold'
-                        : 'text-gray-600 hover:text-black'
+                        ? 'text-(--heading-color) font-bold'
+                        : 'text-(--muted-text) hover:text-(--accent-ink)'
                     }`}>
                       {year}
                     </span>

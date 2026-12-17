@@ -108,7 +108,7 @@ export default function Page() {
   };
 
   return (
-    <main className="min-h-screen bg-stone-200">
+    <main className="min-h-screen">
         <Header />
         <div className="page-padding">
           <div className="max-w-7xl mx-auto">
