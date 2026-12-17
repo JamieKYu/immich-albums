@@ -9,8 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@jamiekyu/website-header": "^1.0.26",
-    "@jamiekyu/website-theme": "^1.0.3",
+    "@jamiekyu/website-header": "^1.0.28",
+    "@jamiekyu/website-theme": "^1.0.4",
     "axios": "^1.22.0",
     "next": "^16.5.2",
     "photoswipe": "^5.4.4",
